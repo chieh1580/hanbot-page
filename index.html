@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>翰寶助理 Han-Bot｜LINE 官方帳號優化服務方案</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: #f8f6f3;
+    color: #2d2d2d;
+    line-height: 1.7;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 24px 50px;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .hero p {
+    font-size: 16px;
+    opacity: 0.8;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── Section Title ── */
+  .section-title {
+    text-align: center;
+    margin: 50px 0 36px;
+  }
+  .section-title h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .section-title p {
+    font-size: 14px;
+    color: #888;
+    margin-top: 6px;
+  }
+
+  /* ── Plan Cards ── */
+  .plans {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 50px;
+  }
+  .plan {
+    flex: 1;
+    min-width: 280px;
+    max-width: 320px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+  }
+  .plan:hover { transform: translateY(-4px); }
+  .plan.featured {
+    border: 2px solid #0f3460;
+    box-shadow: 0 4px 30px rgba(15,52,96,0.15);
+  }
+
+  .plan-header {
+    padding: 28px 24px 20px;
+    text-align: center;
+  }
+  .plan-tier {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .plan:nth-child(1) .plan-tier { color: #6c9a4e; }
+  .plan:nth-child(2) .plan-tier { color: #0f3460; }
+  .plan:nth-child(3) .plan-tier { color: #b8860b; }
+
+  .plan-name {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+  }
+  .plan-value {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .plan-price {
+    background: #f8f6f3;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 0 24px 20px;
+    text-align: center;
+  }
+  .plan-price .setup {
+    font-size: 28px;
+    font-weight: 900;
+    color: #1a1a2e;
+  }
+  .plan-price .setup-label {
+    font-size: 12px;
+    color: #999;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .plan-price .monthly {
+    font-size: 14px;
+    color: #666;
+    margin-top: 6px;
+  }
+  .plan-price .monthly b {
+    color: #1a1a2e;
+    font-size: 18px;
+  }
+
+  .plan-features {
+    padding: 0 24px 28px;
+    flex: 1;
+  }
+  .plan-features ul {
+    list-style: none;
+  }
+  .plan-features li {
+    font-size: 14px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ede8;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .plan-features li::before {
+    content: "✓";
+    color: #6c9a4e;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .plan-features .feat-title {
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+  .plan-features .feat-desc {
+    font-size: 12px;
+    color: #999;
+    display: block;
+  }
+
+  .plan-target {
+    background: #f8f6f3;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+  }
+  .plan-target b { color: #555; }
+
+  /* ── Comparison Table ── */
+  .comparison {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    margin-bottom: 50px;
+  }
+  .comparison table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .comparison thead th {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 14px 16px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .comparison thead th:first-child {
+    text-align: left;
+    width: 40%;
+  }
+  .comparison tbody td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid #f0ede8;
+  }
+  .comparison tbody td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: #444;
+  }
+  .comparison tbody tr:last-child td { border-bottom: none; }
+  .comparison .check { color: #6c9a4e; font-weight: 700; font-size: 16px; }
+  .comparison .dash { color: #ccc; }
+
+  /* ── Process ── */
+  .process {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 50px;
+  }
+  .step {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    flex: 1;
+    min-width: 180px;
+    max-width: 220px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    background: #0f3460;
+    color: #fff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .step h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+  }
+  .step p {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  /* ── CTA ── */
+  .cta {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    color: #fff;
+    text-align: center;
+    border-radius: 16px;
+    padding: 40px 24px;
+    margin-bottom: 50px;
+  }
+  .cta h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .cta p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+  }
+  .cta .btn {
+    display: inline-block;
+    background: #fff;
+    color: #0f3460;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 36px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .cta .btn:hover { transform: scale(1.05); }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 24px; }
+    .plans { flex-direction: column; align-items: center; }
+    .plan { max-width: 100%; }
+    .comparison { overflow-x: auto; }
+    .comparison table { min-width: 500px; }
+    .process { flex-direction: column; align-items: center; }
+    .step { max-width: 100%; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .plan:hover { transform: none; }
+    .cta .btn { border: 2px solid #0f3460; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="badge">翰寶助理 Han-Bot</div>
+  <h1>LINE 官方帳號<br>優化服務方案</h1>
+  <p>我是翰寶，您的生意寶：不只會聊天，還會幫您主動聯繫，讓熟客回頭率翻倍！</p>
+</div>
+
+<div class="container">
+
+  <!-- 方案卡片 -->
+  <div class="section-title">
+    <h2>三種方案，對應你的需求</h2>
+    <p>每個方案都可依品牌需求客製調整</p>
+  </div>
+
+  <div class="plans">
+
+    <!-- 基礎版 -->
+    <div class="plan">
+      <div class="plan-header">
+        <div class="plan-tier">BASIC</div>
+        <div class="plan-name">品牌自動門</div>
+        <div class="plan-value">建立專業門面<br>解決 80% 的重複性導覽需求</div>
+      </div>
+      <div class="plan-price">
+        <span class="setup-label">建置費（一次性）</span>
+        <span class="setup">$8,000</span>
+        <div class="monthly">月維護費 <b>$800</b>/月</div>
+      </div>
+      <div class="plan-features">
+        <ul>
+          <li>
+            <span>
+              <span class="feat-title">客製化圖文選單</span>
+              <span class="feat-desc">打造直覺的視覺導覽，用戶一進來就看到重點</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">多層次互動選單</span>
+              <span class="feat-desc">常見問題 FAQ 關鍵字自動回覆</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">服務介紹模組</span>
+              <span class="feat-desc">品牌故事、價目表、門市資訊、預約連結整合</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">歡迎訊息優化</span>
+              <span class="feat-desc">引人入勝的首則訊息，引導用戶互動</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="plan-target"><b>適合：</b>個人工作室、小型餐廳</div>
+    </div>
+
+    <!-- 進階版 -->
+    <div class="plan featured">
+      <div class="plan-header">
+        <div class="plan-tier">ADVANCED</div>
+        <div class="plan-name">AI 智能客服</div>
+        <div class="plan-value">導入 AI 腦袋，降低人力成本<br>主動創造有溫度的互動</div>
+      </div>
+      <div class="plan-price">
+        <span class="setup-label">建置費（一次性）</span>
+        <span class="setup">$15,000</span>
+        <div class="monthly">月維護費 <b>$1,500</b>/月</div>
+      </div>
+      <div class="plan-features">
+        <ul>
+          <li>
+            <span>
+              <span class="feat-title">包含基礎版所有功能</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">AI 智能對話模組</span>
+              <span class="feat-desc">串接 LLM，24/7 理解自然語言並精準解答</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">心理測驗 / 互動功能</span>
+              <span class="feat-desc">趣味測驗增加留存率，自動幫客戶打標籤</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">自動跟進系統</span>
+              <span class="feat-desc">互動後自動發送問候或售後回訪</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">客戶標籤自動化</span>
+              <span class="feat-desc">根據行為自動分類客群，為精準推播做準備</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="plan-target"><b>適合：</b>電商賣家、教育培訓、諮詢業</div>
+    </div>
+
+    <!-- 完整版 -->
+    <div class="plan">
+      <div class="plan-header">
+        <div class="plan-tier">PREMIUM</div>
+        <div class="plan-name">全方位數位管家</div>
+        <div class="plan-value">數據導向決策，整合後台營運<br>實現真正的高效轉換</div>
+      </div>
+      <div class="plan-price">
+        <span class="setup-label">建置費（一次性）</span>
+        <span class="setup">$25,000<span style="font-size:16px;font-weight:400;color:#999;">起</span></span>
+        <div class="monthly">月維護費 <b>$3,000</b><span style="font-size:13px;color:#999;">起</span>/月</div>
+      </div>
+      <div class="plan-features">
+        <ul>
+          <li>
+            <span>
+              <span class="feat-title">包含進階版所有功能</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">專屬管理後台</span>
+              <span class="feat-desc">可視化儀表板：測驗結果、客戶留存、AI 對話紀錄</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">精準分眾推播</span>
+              <span class="feat-desc">根據標籤分群行銷，提高轉換率</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">API 外部系統串接</span>
+              <span class="feat-desc">Google Sheets、預約系統等第三方整合</span>
+            </span>
+          </li>
+          <li>
+            <span>
+              <span class="feat-title">定期營運報告</span>
+              <span class="feat-desc">每月數據分析建議，協助調整行銷策略</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="plan-target"><b>適合：</b>中型企業、連鎖品牌</div>
+    </div>
+
+  </div>
+
+  <!-- 功能比較表 -->
+  <div class="section-title">
+    <h2>功能比較一覽</h2>
+  </div>
+
+  <div class="comparison">
+    <table>
+      <thead>
+        <tr>
+          <th>功能項目</th>
+          <th>基礎版</th>
+          <th>進階版</th>
+          <th>完整版</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>客製化圖文選單 (Rich Menu)</td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>FAQ 關鍵字自動回覆</td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>服務介紹 / 價目表模組</td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>歡迎訊息優化</td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>AI 智能對話 (24/7)</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>心理測驗 / 互動功能</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>自動跟進系統</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>客戶標籤自動化</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>專屬管理後台</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>精準分眾推播</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>API 外部系統串接</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>每月營運報告</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">&#10003;</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 合作流程 -->
+  <div class="section-title">
+    <h2>合作流程</h2>
+    <p>從諮詢到上線，最快 3 個工作天</p>
+  </div>
+
+  <div class="process">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>需求諮詢</h4>
+      <p>了解品牌定位與需求<br>推薦最適合的方案</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>資料提供</h4>
+      <p>填寫品牌資料表<br>提供 Logo、服務項目與價格</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>建置開發</h4>
+      <p>客製化設定與開發<br>設計圖文選單與對話流程</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>上線交付</h4>
+      <p>測試驗收後正式上線<br>提供操作教學與售後支援</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h3>準備好讓你的 LINE 帳號升級了嗎？</h3>
+    <p>免費諮詢，找到最適合你品牌的方案</p>
+    <a href="#" class="btn">立即諮詢</a>
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; 2026 震瀚整合行銷 JHEN HAN ｜ 翰寶助理 Han-Bot ｜ 本報價單有效期間 30 天
+</div>
+
+</body>
+</html>
